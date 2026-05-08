@@ -1,0 +1,58 @@
+/* ============================================
+   TEMPO — Rang Arxitekturasi
+   IT kompaniya | Dark theme | Teal accent
+   ============================================ */
+
+:root {
+
+  /* --- ASOSIY RANGLAR --- */
+  --color-primary:        #1D9E75;   /* Asosiy yashil — button, link, logo */
+  --color-primary-hover:  #0F6E56;   /* Hover holati — button bosilganda */
+  --color-primary-light:  #9FE1CB;   /* Och yashil — badge, tag, highlight */
+  --color-primary-glow:   rgba(29, 158, 117, 0.15); /* Glow effekt */
+
+  /* --- FON RANGLARI --- */
+  --color-bg-base:        #111111;   /* Sahifa asosiy foni */
+  --color-bg-card:        #1A1A1A;   /* Karta, modal, dropdown foni */
+  --color-bg-elevated:    #222222;   /* Ustga chiqqan elementlar */
+  --color-bg-hover:       #2A2A2A;   /* Hover holati foni */
+
+  /* --- MATN RANGLARI --- */
+  --color-text-heading:   #FFFFFF;   /* Sarlavha (h1, h2, h3) */
+  --color-text-body:      #CCCCCC;   /* Oddiy matn, tavsif */
+  --color-text-muted:     #888888;   /* Ikkinchi darajali — meta, placeholder */
+  --color-text-disabled:  #444444;   /* O'chirilgan holat */
+
+  /* --- CHEGARA RANGLARI --- */
+  --color-border:         #2E2E2E;   /* Karta, input, divider chegarasi */
+  --color-border-focus:   #1D9E75;   /* Input fokus holati */
+
+  /* --- HOLAT RANGLARI --- */
+  --color-success:        #1D9E75;   /* Muvaffaqiyat */
+  --color-warning:        #E6A817;   /* Ogohlantirish */
+  --color-error:          #E05252;   /* Xato */
+  --color-info:           #4A9EDB;   /* Ma'lumot */
+
+  /* --- LOGO RANGLARI --- */
+  --logo-text:            #1D9E75;   /* "Tempo" yozuvi */
+  --logo-icon-fill:       #FFFFFF;   /* Qumsoat ichki qismi (yuqori) */
+  --logo-icon-sand:       #9FE1CB;   /* Qumsoat quyi qismi (qum) */
+  --logo-icon-bg:         #1D9E75;   /* Qumsoat fon rangi */
+
+}
+
+:root, body {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+html.light {
+  --color-bg-base:        #F7F9FB;
+  --color-bg-card:        #FFFFFF;
+  --color-bg-elevated:    #F0F4F8;
+  --color-bg-hover:       #E6EEF6;
+  --color-text-heading:   #0F172A;
+  --color-text-body:      #334155;
+  --color-text-muted:     #64748B;
+  --color-text-disabled:  #94A3B8;
+  --color-border:         #CBD5E1;
+}
+
