@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'Tempo Admin',
             'email' => 'admin@tempo.uz',
+            'is_admin' => true,
         ]);
 
         $this->call([

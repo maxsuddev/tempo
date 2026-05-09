@@ -7,6 +7,28 @@
 
     <title>{{ config('app.name', 'Tempo') }} @yield('title')</title>
 
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="@yield('meta_description', 'Professional IT solutions for modern businesses. We deliver web development, mobile applications, and digital transformation services.')">
+    <meta name="keywords" content="IT services, web development, mobile apps, UI/UX design, cloud computing, Tempo IT Solutions">
+    <meta name="author" content="Tempo IT Solutions">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="@yield('og_title', config('app.name', 'Tempo') . ' - Professional IT Solutions')">
+    <meta property="og:description" content="@yield('og_description', 'Professional IT solutions for modern businesses. We deliver web development, mobile applications, and digital transformation services.')">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:site_name" content="{{ config('app.name', 'Tempo') }}">
+    <meta property="og:locale" content="{{ str_replace('_', '-', app()->getLocale()) }}">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('og_title', config('app.name', 'Tempo') . ' - Professional IT Solutions')">
+    <meta name="twitter:description" content="@yield('og_description', 'Professional IT solutions for modern businesses.')">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ url()->current() }}">
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
@@ -118,22 +140,22 @@
         <div class="sm:hidden hidden" id="mobile-menu">
             <div class="px-2 pt-2 pb-3 space-y-1">
                 <a href="{{ route('home') }}" class="text-[var(--color-text-body)] hover:text-[var(--color-primary)] block px-3 py-2 rounded-md text-base font-medium {{ request()->routeIs('home') ? 'text-[var(--color-primary)]' : '' }}">
-                    {{ __('Home') }}
+                    {{ __('messages.home') }}
                 </a>
                 <a href="{{ route('about') }}" class="text-[var(--color-text-body)] hover:text-[var(--color-primary)] block px-3 py-2 rounded-md text-base font-medium {{ request()->routeIs('about') ? 'text-[var(--color-primary)]' : '' }}">
-                    {{ __('About') }}
+                    {{ __('messages.about') }}
                 </a>
                 <a href="{{ route('services') }}" class="text-[var(--color-text-body)] hover:text-[var(--color-primary)] block px-3 py-2 rounded-md text-base font-medium {{ request()->routeIs('services*') ? 'text-[var(--color-primary)]' : '' }}">
-                    {{ __('Services') }}
+                    {{ __('messages.services') }}
                 </a>
                 <a href="{{ route('portfolio') }}" class="text-[var(--color-text-body)] hover:text-[var(--color-primary)] block px-3 py-2 rounded-md text-base font-medium {{ request()->routeIs('portfolio*') ? 'text-[var(--color-primary)]' : '' }}">
-                    {{ __('Portfolio') }}
+                    {{ __('messages.portfolio') }}
                 </a>
                 <a href="{{ route('blog') }}" class="text-[var(--color-text-body)] hover:text-[var(--color-primary)] block px-3 py-2 rounded-md text-base font-medium {{ request()->routeIs('blog*') ? 'text-[var(--color-primary)]' : '' }}">
-                    {{ __('Blog') }}
+                    {{ __('messages.blog') }}
                 </a>
                 <a href="{{ route('contact') }}" class="text-[var(--color-text-body)] hover:text-[var(--color-primary)] block px-3 py-2 rounded-md text-base font-medium {{ request()->routeIs('contact') ? 'text-[var(--color-primary)]' : '' }}">
-                    {{ __('Contact') }}
+                    {{ __('messages.contact') }}
                 </a>
             </div>
             <div class="px-2 pt-2 pb-3 border-t border-[var(--color-border)]">

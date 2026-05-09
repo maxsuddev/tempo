@@ -7,9 +7,16 @@ RUN apt-get update && apt-get install -y \
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
+# Node.js install
+COPY --from=node:22 /usr/local/lib/node_modules /usr/local/lib/node_modules
+COPY --from=node:22 /usr/local/bin/node /usr/local/bin/node
+RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+
 WORKDIR /var/www
 
 COPY . .
 
-RUN composer install --no-dev --optimize-autoloader
-RUN chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache
+RUN composer install --no-dev --optimize-autoloader && \
+    npm install && npm run build && \
+    chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache && \
+    rm -rf node_modules

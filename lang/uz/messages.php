@@ -34,6 +34,8 @@ return [
     'cta_title_2' => 'Keling, birgalikda ajoyib narsa yaratamiz.',
     'cta_description' => 'Bugun biz bilan bog\'laning va biznesingizni o\'zgartirishda qanday yordam bera olishimizni muhokama qiling.',
     'cta_button' => 'Bog\'lanish',
+    'recent_posts' => 'Blogdan So\'nggi Maqolalar',
+    'view_all_articles' => 'Barcha maqolalarni ko\'rish →',
 
     'footer_description' => 'Zamonaviy bizneslar uchun professional IT yechimlar. Sifatli dasturiy ta\'minot ishlab chiqish, veb-ilovalar va raqamli transformatsiya xizmatlarini taqdim etamiz.',
     'footer_services' => 'Xizmatlar',
@@ -173,4 +175,13 @@ return [
     'contact_info_hours' => 'Dush - Jum: 9:00 - 18:00',
     'contact_map_title' => 'Bizni Toping',
     'contact_map_desc' => 'Google Maps shu yerda integratsiya qilinadi',
+
+    'error_404_title' => 'Sahifa Topilmadi',
+    'error_404_desc' => 'Siz qidirayotgan sahifa mavjud emas yoki ko\'chirilgan. Keling, sizga qaytishda yordam beramiz.',
+    'error_404_home' => 'Bosh Sahifaga',
+    'error_404_contact' => 'Bizga Bog\'laning',
+    'error_500_title' => 'Server Xatosi',
+    'error_500_desc' => 'Biz tomonda nimadir noto\'g\'ri ketdi. Iltimos, keyinroq qayta urinib ko\'ring yoki muammo davom etsa, biz bilan bog\'laning.',
+    'error_500_home' => 'Bosh Sahifaga',
+    'error_500_contact' => 'Bizga Bog\'laning',
 ];

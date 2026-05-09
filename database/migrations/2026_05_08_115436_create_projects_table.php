@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->text('description');
             $table->string('image')->nullable();
-            $table->string('technologies')->nullable();
+            $table->json('technologies')->nullable();
             $table->enum('status', ['completed', 'in_progress', 'planning'])->default('completed');
             $table->timestamps();
         });

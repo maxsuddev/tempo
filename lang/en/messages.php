@@ -34,6 +34,8 @@ return [
     'cta_title_2' => 'Let\'s build something amazing together.',
     'cta_description' => 'Contact us today for a free consultation and let\'s discuss how we can help transform your business.',
     'cta_button' => 'Get in touch',
+    'recent_posts' => 'Latest from Our Blog',
+    'view_all_articles' => 'View all articles →',
 
     'footer_description' => 'Professional IT solutions for modern businesses. We deliver quality software development, web applications, and digital transformation services.',
     'footer_services' => 'Services',
@@ -173,4 +175,13 @@ return [
     'contact_info_hours' => 'Mon - Fri: 9:00 AM - 6:00 PM',
     'contact_map_title' => 'Find Us',
     'contact_map_desc' => 'Google Maps will be integrated here',
+
+    'error_404_title' => 'Page Not Found',
+    'error_404_desc' => 'The page you are looking for does not exist or has been moved. Let us help you find your way back.',
+    'error_404_home' => 'Go Home',
+    'error_404_contact' => 'Contact Us',
+    'error_500_title' => 'Server Error',
+    'error_500_desc' => 'Something went wrong on our end. Please try again later or contact us if the problem persists.',
+    'error_500_home' => 'Go Home',
+    'error_500_contact' => 'Contact Us',
 ];

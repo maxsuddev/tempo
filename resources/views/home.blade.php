@@ -52,62 +52,35 @@
 
         <div class="mt-16">
             <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                <!-- Service Card 1 -->
-                <div class="bg-[var(--color-bg-elevated)] rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow duration-300">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0">
-                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-[var(--color-primary)] text-white">
-                                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                                </svg>
+                @forelse($services as $service)
+                    <div class="bg-[var(--color-bg-elevated)] rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow duration-300">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-[var(--color-primary)] text-white">
+                                    @if($service->icon)
+                                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $service->icon }}" />
+                                        </svg>
+                                    @else
+                                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                        </svg>
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-[var(--color-text-heading)]">{{ $service->name }}</h3>
+                                <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+                                    {{ $service->description }}
+                                </p>
                             </div>
                         </div>
-                        <div class="ml-4">
-                            <h3 class="text-lg font-medium text-[var(--color-text-heading)]">{{ __('messages.web_development') }}</h3>
-                            <p class="mt-2 text-sm text-[var(--color-text-muted)]">
-                                {{ __('messages.web_development_desc') }}
-                            </p>
-                        </div>
                     </div>
-                </div>
-
-                <!-- Service Card 2 -->
-                <div class="bg-[var(--color-bg-elevated)] rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow duration-300">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0">
-                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-[var(--color-primary)] text-white">
-                                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-lg font-medium text-[var(--color-text-heading)]">{{ __('messages.mobile_apps') }}</h3>
-                            <p class="mt-2 text-sm text-[var(--color-text-muted)]">
-                                {{ __('messages.mobile_apps_desc') }}
-                            </p>
-                        </div>
+                @empty
+                    <div class="col-span-3 text-center py-8 text-[var(--color-text-muted)]">
+                        {{ __('messages.services_empty_title') }}
                     </div>
-                </div>
-
-                <!-- Service Card 3 -->
-                <div class="bg-[var(--color-bg-elevated)] rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow duration-300">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0">
-                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-[var(--color-primary)] text-white">
-                                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z" />
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-lg font-medium text-[var(--color-text-heading)]">{{ __('messages.ui_ux_design') }}</h3>
-                            <p class="mt-2 text-sm text-[var(--color-text-muted)]">
-                                {{ __('messages.ui_ux_design_desc') }}
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                @endforelse
             </div>
 
             <div class="mt-10 text-center">
@@ -130,88 +103,96 @@
         </div>
 
         <div class="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            <!-- Project Card 1 -->
-            <div class="bg-[var(--color-bg-card)] rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                <div class="h-48 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] flex items-center justify-center">
-                    <svg class="h-16 w-16 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                    </svg>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-lg font-medium text-[var(--color-text-heading)]">E-Commerce Platform</h3>
-                    <p class="mt-2 text-sm text-[var(--color-text-muted)]">
-                        Full-stack e-commerce solution with payment integration and admin dashboard.
-                    </p>
-                    <div class="mt-4 flex flex-wrap gap-2">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-                            Laravel
-                        </span>
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-                            Vue.js
-                        </span>
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-                            Stripe
-                        </span>
+            @forelse($projects as $project)
+                <a href="{{ route('portfolio.show', $project->slug) }}" class="group">
+                    <div class="bg-[var(--color-bg-card)] rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                        <div class="h-48 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] flex items-center justify-center">
+                            @if($project->image)
+                                <img src="{{ $project->image }}" alt="{{ $project->title }}" class="w-full h-full object-cover">
+                            @else
+                                <svg class="h-16 w-16 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            @endif
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-medium text-[var(--color-text-heading)]">{{ $project->title }}</h3>
+                            <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+                                {{ Str::limit($project->description, 100) }}
+                            </p>
+                            @if(is_array($project->technologies) && count($project->technologies) > 0)
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    @foreach(array_slice($project->technologies, 0, 3) as $tech)
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-primary-light)] text-[var(--color-primary)]">
+                                            {{ $tech }}
+                                        </span>
+                                    @endforeach
+                                </div>
+                            @endif
+                        </div>
                     </div>
+                </a>
+            @empty
+                <div class="col-span-3 text-center py-8 text-[var(--color-text-muted)]">
+                    {{ __('messages.portfolio_empty_title') }}
                 </div>
-            </div>
-
-            <!-- Project Card 2 -->
-            <div class="bg-[var(--color-bg-card)] rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                <div class="h-48 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] flex items-center justify-center">
-                    <svg class="h-16 w-16 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                    </svg>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-lg font-medium text-[var(--color-text-heading)]">Mobile Banking App</h3>
-                    <p class="mt-2 text-sm text-[var(--color-text-muted)]">
-                        Secure mobile banking application with biometric authentication.
-                    </p>
-                    <div class="mt-4 flex flex-wrap gap-2">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-                            React Native
-                        </span>
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-                            Node.js
-                        </span>
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-                            MongoDB
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project Card 3 -->
-            <div class="bg-[var(--color-bg-card)] rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                <div class="h-48 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] flex items-center justify-center">
-                    <svg class="h-16 w-16 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-lg font-medium text-[var(--color-text-heading)]">SaaS Dashboard</h3>
-                    <p class="mt-2 text-sm text-[var(--color-text-muted)]">
-                        Comprehensive SaaS platform with analytics and user management.
-                    </p>
-                    <div class="mt-4 flex flex-wrap gap-2">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-                            Next.js
-                        </span>
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-                            TypeScript
-                        </span>
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-                            PostgreSQL
-                        </span>
-                    </div>
-                </div>
-            </div>
+            @endforelse
         </div>
 
         <div class="mt-10 text-center">
             <a href="{{ route('portfolio') }}" class="text-[var(--color-primary)] hover:text-[var(--color-primary-hover)] font-medium">
                 {{ __('messages.view_all_projects') }}
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Blog Preview -->
+<section class="py-16 bg-[var(--color-bg-card)] fade-in">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="lg:text-center">
+            <h2 class="text-base text-[var(--color-primary)] font-semibold tracking-wide uppercase">{{ __('messages.blog_hero_title') }}</h2>
+            <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-[var(--color-text-heading)] sm:text-4xl">
+                {{ __('messages.recent_posts') }}
+            </p>
+        </div>
+        <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+            @forelse($recentPosts as $post)
+                <a href="{{ route('blog.show', $post->slug) }}" class="group">
+                    <div class="bg-[var(--color-bg-elevated)] rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full">
+                        <div class="h-40 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] flex items-center justify-center">
+                            @if($post->image)
+                                <img src="{{ $post->image }}" alt="{{ $post->title }}" class="w-full h-full object-cover">
+                            @else
+                                <svg class="h-12 w-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                                </svg>
+                            @endif
+                        </div>
+                        <div class="p-5">
+                            @if($post->category)
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-primary-light)] text-[var(--color-primary)]">
+                                    {{ $post->category->name }}
+                                </span>
+                            @endif
+                            <h3 class="mt-2 text-lg font-semibold text-[var(--color-text-heading)] group-hover:text-[var(--color-primary)] transition-colors line-clamp-2">
+                                {{ $post->title }}
+                            </h3>
+                            <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+                                {{ $post->published_at ? $post->published_at->format('M d, Y') : $post->created_at->format('M d, Y') }}
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            @empty
+                <div class="col-span-3 text-center py-8 text-[var(--color-text-muted)]">
+                    {{ __('messages.blog_empty_title') }}
+                </div>
+            @endforelse
+        </div>
+        <div class="mt-10 text-center">
+            <a href="{{ route('blog') }}" class="text-[var(--color-primary)] hover:text-[var(--color-primary-hover)] font-medium">
+                {{ __('messages.view_all_articles') }}
             </a>
         </div>
     </div>
